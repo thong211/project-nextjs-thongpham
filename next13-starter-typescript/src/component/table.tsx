@@ -1,5 +1,6 @@
 'use client';
-import { Button } from 'react-bootstrap';
+
+// import { Button } from 'react-bootstrap';
 import Table from 'react-bootstrap/Table';
 import BasicExample from './header';
 import CreateModal from './create.modal';
@@ -44,13 +45,14 @@ const Tables = (props: IProps) => {
     <><div className="mb-3"
       style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
       <h3>tables blogs</h3>
-      <Button variant="success"
+      <button className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded"
         onClick={()=> setShowModalCreate(true)}
-      >Add new</Button>
+      >Add new</button>
 
 
 
     </div>
+    
     <Table striped bordered hover>
         <thead>
           <tr>
@@ -68,17 +70,19 @@ const Tables = (props: IProps) => {
                 <td>{item.title}</td>
                 <td>{item.author}</td>
                 <td>
-                  <Button  variant="warning" className="mx-3">
-                    <Link href={`/blogs/${item.id}`} >
-                      view
+                  <button   >
+                    <Link href={`/blogs/${item.id}`} 
+                    className="bg-blue-500 active:bg-blue-600 text-black  px-4 py-2 rounded"
+                    >
+                      View
                     </Link>
-                  </Button>
-                  <Button variant="info" className="mx-3" onClick={()=>{
+                  </button>
+                  <button className="bg-yellow-500 hover:bg-yellow-600  px-4 py-2 rounded" onClick={()=>{
                     setBlog(item);
                     setShowModalUpdate(true);
                   }}
-                >Edit</Button>
-                  <Button variant="danger" onClick={()=>handelDelete(item.id)}>Delete</Button>
+                >Edit</button>
+                  <button className=' bg-red-500 hover:bg-red-600 px-4 py-2 rounded' onClick={()=>handelDelete(item.id)}>Delete</button>
                 </td>
               </tr>
 
@@ -88,6 +92,7 @@ const Tables = (props: IProps) => {
 
         </tbody>
       </Table>
+        
           <CreateModal 
           showModalCreate={showModalCreate}
           setShowModalCreate={setShowModalCreate}
@@ -100,7 +105,9 @@ const Tables = (props: IProps) => {
           />  
 
       </>
+      
   );
+  
 }
 
 

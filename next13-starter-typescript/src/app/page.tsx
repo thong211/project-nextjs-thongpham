@@ -32,17 +32,15 @@ export function Home() {
           </Link>
         </li>    
       </ul>
-      <div className="mt-5">
-        
-       
-
-      </div>
+ 
       
       
       
     </div>
+    
 
   )
+  
   
 }
 export default Home;

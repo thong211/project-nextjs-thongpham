@@ -1,5 +1,5 @@
 'use client';
-import { Inter } from 'next/font/google'
+import "./globals.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import BasicExample from '@/component/header';
 import Table from 'react-bootstrap/Table';
@@ -9,7 +9,10 @@ import Footer from '@/component/footer';
 import 'react-toastify/dist/ReactToastify.css';
  import { ToastContainer } from 'react-toastify';
 
-const inter = Inter({ subsets: ['latin'] })
+
+
+
+
 
 export const metadata = {
   title: 'Create Next App',
@@ -22,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" >
+      <body >
        <Container style={{minHeight: 'calc(100vh - 106px)'}}>
        <BasicExample />
       
@@ -31,8 +34,6 @@ export default function RootLayout({
          <Table />
         
          </Container>
-      
- 
   <Footer />
   <ToastContainer 
   position="bottom-center"
